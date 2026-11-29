@@ -1,0 +1,5 @@
+const API = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
+export async function getDocuments() { const r = await fetch(`${API}/documents`); if (!r.ok) throw new Error('Could not load documents'); return r.json(); }
+export async function uploadDocument(file) { const body = new FormData(); body.append('file', file); const r = await fetch(`${API}/documents/upload`, { method: 'POST', body }); const data = await r.json(); if (!r.ok) throw new Error(data.detail || 'Upload failed'); return data; }
+export async function askQuestion(question, documentIds, history) { const r = await fetch(`${API}/chat`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({question, document_ids: documentIds, history}) }); const data = await r.json(); if (!r.ok) throw new Error(data.detail || 'Question failed'); return data; }
+export async function deleteDocument(id) { const r = await fetch(`${API}/documents/${id}`, {method:'DELETE'}); if (!r.ok) throw new Error('Delete failed'); return r.json(); }

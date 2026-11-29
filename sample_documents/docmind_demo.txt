@@ -1,0 +1,11 @@
+DocMind Demo Document: Retrieval-Augmented Generation
+
+Retrieval-Augmented Generation (RAG) is an approach that combines information retrieval with language generation. Instead of relying only on information stored in model parameters, a RAG system retrieves relevant passages from an external knowledge source and provides those passages to a language model as context.
+
+A typical RAG pipeline has an ingestion stage and a query stage. During ingestion, source documents are parsed, cleaned, divided into chunks, and converted into vector embeddings. The embeddings are stored with metadata such as document name and page number. During a query, the user's question is embedded and compared with stored vectors to find semantically similar passages.
+
+Hybrid retrieval combines dense semantic search with sparse keyword search. Dense retrieval can find conceptually similar passages even when exact words differ. BM25 keyword retrieval is useful when a question contains exact names, identifiers, or technical terms. A reranker can score candidate passages more precisely by considering the question and passage together.
+
+The retrieved passages are assembled into a context and sent to a language model. A carefully designed prompt instructs the model to answer from the supplied evidence, acknowledge missing information, and cite source passages. Citations improve traceability but do not guarantee correctness; evaluation and human review remain important.
+
+Production RAG systems should also consider access control, data privacy, prompt injection in documents, file scanning, monitoring, latency, and evaluation. OCR is needed for scanned image-only PDFs. Persistent vector indexes and background processing become important as the document collection grows.
